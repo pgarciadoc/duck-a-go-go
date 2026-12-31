@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour
     //serialized
     [SerializeField] private Transform wallCheck;
     [SerializeField] private LayerMask wallLayer;
+    [SerializeField] private PlayerAttack playerAttack;
 
 
     //vari�veis p�blicas
@@ -34,6 +35,7 @@ public class PlayerController : MonoBehaviour
     public GameObject gamePause;
     public bool isPaused;
     public bool isDead;
+
 
 
     // Pegando o componente Rigidbody2D do objeto
@@ -58,6 +60,19 @@ public class PlayerController : MonoBehaviour
     //lendo o input do teclado e armazenando na vari�vel moveX  
     void Update()
     {
+        //tecla que ativa o ataque principal
+        if (Input.GetButtonDown("Fire1"))
+        {
+            playerAttack.ActivateColliderAttack(true);
+
+            Attack();
+
+        }
+        else
+        {
+            playerAttack.ActivateColliderAttack(false);
+        }
+
         moveX = Input.GetAxis("Horizontal");
 
         // Verifica se o personagem est� no ch�o e se o jogador apertou o bot�o de pulo
@@ -114,13 +129,13 @@ public class PlayerController : MonoBehaviour
             isWallSliding = false;
             animator.SetBool("isWallSlide", false);
         }
+
     }
 
     // Atualiza a cada frame fixo, �til para f�sica
     void FixedUpdate()
     {
         Move();
-        Attack();
 
     }
 
@@ -153,7 +168,7 @@ public class PlayerController : MonoBehaviour
         isDead = true;
         animator.Play("Die", -1);
         this.enabled = false;
-        colliderPlayer.enabled = false;
+        colliderPlayer.enabled = true;
         isGrounded = true;
         rb.gravityScale = 0;
         gameOver.SetActive(true);
@@ -184,12 +199,11 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    //animação de ataque
     void Attack()
     {
-        if (Input.GetButtonDown("Fire1"))
-        {
-            animator.Play("Attack", -1);
-        }
+        animator.Play("Attack", -1);
+
     }
 
     void PauseScreen()

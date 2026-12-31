@@ -13,7 +13,6 @@ public class KeeperController : MonoBehaviour
     private bool goRight;
     
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         colliderKeeper = GetComponent<CapsuleCollider2D>();
